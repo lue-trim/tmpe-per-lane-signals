@@ -1,0 +1,7 @@
+# build output (keep dist/ for release DLL)
+out/
+*.log
+*.user
+.vs/
+obj/
+bin/

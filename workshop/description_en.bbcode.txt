@@ -1,0 +1,27 @@
+[size=5][b]TM:PE Per-Lane Signals[/b][/size]
+[i]Built-in road traffic lights follow TM:PE's per-direction phases — lane by lane. No PO, no IMT, no binding.[/i]
+
+[hr][/hr]
+[b]The problem[/b]
+Vanilla CS1 stores only [b]one[/b] visual traffic-light state per road segment end. When TM:PE timed/manual lights use split arrow phases, all three directions are collapsed into that single state ("any green → green, all red → red"), so every signal head on the road turns green together. The traffic logic is fine — only the visuals collapse.
+
+[b]What this does[/b]
+Instead of collapsing, the mod colours each [b]lane-mounted signal prop that is already part of the road asset[/b] with its own TM:PE direction state (Left / Straight / Right), using the vanilla colour algorithm (yellow transitions and pedestrian channel included). Left-turn lanes show their own phase, straight and right lanes show theirs, pedestrian-lane props follow the pedestrian state.
+
+[b]Zero setup[/b]
+• Uses the road asset's own signal heads — no Procedural Objects, no IMT placement/binding, no node IDs, no per-phase colour tables.
+• Works automatically with TM:PE timed and manual traffic lights; does nothing when no TM:PE simulation runs.
+• Per-lane direction comes from the lane's final arrows (including TM:PE custom arrows). Curb/sidewalk signal props follow the nearest drivable lane on the same approach; swapping left/right lanes still works.
+• Works with any road asset whose lights are ordinary lane props, not only RoadBuilder. Roads without per-lane heads fall back to TM:PE's normal merged behaviour.
+
+[b]Known limitation[/b]
+One prop has only one colour, so a single shared head cannot show three different arrow colours at once. Per-direction colours require separate heads per lane (RoadBuilder and most modern road assets provide them).
+
+[b]Requirements[/b]
+• Cities: Skylines 1 (Steam)
+• TM:PE 11.x (tested with 11.9.4.1 STABLE)
+• CitiesHarmony 2.0.x
+No road asset, prop pack or intersection mod is required; traffic light props are not included.
+
+[b]Source / license[/b]
+Open source (MIT): https://github.com/lue-trim/tmpe-per-lane-signals
