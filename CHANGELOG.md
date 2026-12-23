@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.3 — 2026-12-23
+
+- Fix: support expanded 65K node/segment IDs (More Nodes/Segments etc.). The per-node / per-segment
+  caches were sized with the vanilla `NetManager.MAX_*_COUNT` (32768/36864); a valid segment ID
+  above 36864 (e.g. in Asset Editor or a large city) caused `IndexOutOfRangeException` inside
+  `TmpeBridge.ReadStates`, which made the mod disable its rendering hook for the session.
+  Caches are now sized for 65536 IDs and all lookups are bounds-checked against both the cache and
+  the live `NetManager` buffers.
+
 ## 1.0.2 — 2026-12-23
 
 - Fix: signal heads near tram / bus-only lanes now follow those lanes instead of skipping them

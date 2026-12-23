@@ -29,8 +29,8 @@ using UnityEngine;
 
 [assembly: System.Reflection.AssemblyTitle("TM:PE Per-Lane Signals")]
 [assembly: System.Reflection.AssemblyDescription("Built-in road traffic lights follow TM:PE per-direction phases, lane by lane.")]
-[assembly: System.Reflection.AssemblyVersion("1.0.2.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.2")]
+[assembly: System.Reflection.AssemblyVersion("1.0.3.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.3")]
 [assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 lue-trim - MIT License")]
 
 
@@ -112,9 +112,13 @@ namespace TMPEPerLaneSignals
 
         static readonly Dictionary<NetInfo, LaneInfoCache> InfoCaches = new Dictionary<NetInfo, LaneInfoCache>();
 
+        // 65K 容量：More Nodes/Segments 等会把节点/路段 ID 扩到 65024，缓存数组不能再用原版 32768/36864
+        internal const int CacheNodeLimit = 65536;
+        internal const int CacheSegmentLimit = 65536;
+
         // 节点级：TMPE 是否在该节点运行自定义红绿灯（每 20 帧采样一次）
-        internal static readonly int[] NodeSimEpoch = new int[NetManager.MAX_NODE_COUNT];
-        internal static readonly bool[] NodeSimRunning = new bool[NetManager.MAX_NODE_COUNT];
+        internal static readonly int[] NodeSimEpoch = new int[CacheNodeLimit];
+        internal static readonly bool[] NodeSimRunning = new bool[CacheNodeLimit];
 
         // 路段端级灯态缓存（每 2 帧采样一次）
         internal struct EndState
@@ -123,7 +127,7 @@ namespace TMPEPerLaneSignals
             public int LaneIdx;
             public byte Left, Main, Right, Ped;
         }
-        internal static readonly EndState[] StateCache = new EndState[NetManager.MAX_SEGMENT_COUNT * 2];
+        internal static readonly EndState[] StateCache = new EndState[CacheSegmentLimit * 2];
 
         public static void EnsurePatched()
         {
@@ -209,6 +213,7 @@ namespace TMPEPerLaneSignals
             if (segmentID == 0) return;
             NetManager nm = Singleton<NetManager>.instance;
             if (nm == null) return;
+            if (segmentID >= nm.m_segments.m_buffer.Length) return;
             NetSegment seg = nm.m_segments.m_buffer[segmentID];
             if ((seg.m_flags & NetSegment.Flags.Created) == 0) return;
             NetInfo info = seg.Info;
@@ -233,6 +238,7 @@ namespace TMPEPerLaneSignals
                               int laneIdx, uint laneID, ushort node, bool invert, ref Color color)
         {
             if (node == 0) return;
+            if (node >= nm.m_nodes.m_buffer.Length) return;
             if ((nm.m_nodes.m_buffer[node].m_flags & NetNode.Flags.TrafficLights) == 0) return;
             if (!TmpeBridge.HasRunningSim(node)) return;
 
