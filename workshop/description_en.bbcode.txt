@@ -1,5 +1,5 @@
 [h1]TM:PE Per-Lane Signals[/h1]
-[b]Your road's own traffic lights now follow TM:PE's per-direction phases — left, straight and right — lane by lane.[/b]
+[b]Your road's own traffic lights now automatically follow TM:PE's per-direction phases — left, straight and right — lane by lane.[/b]
 
 Tired of every signal head turning green together when you set up split arrow phases in TM:PE? This small add-on fixes the visuals: on roads that have a signal head for each lane, every head follows its own direction, so the left-turn lane can be green while the straight and right lanes are still red.
 
@@ -7,23 +7,26 @@ No Procedural Objects, no IMT, no manual binding — it simply uses the traffic 
 
 [b]How to use[/b]
 [list]
-[*]Subscribe to [b]TM:PE[/b] and [b]CitiesHarmony[/b].
-[*]Enable [b]TMPE Per-Lane Signals[/b] in Content Manager (shown without the colon so TM:PE's duplicate-mod checker doesn't mistake it for a second TM:PE install).
+[*]Subscribe to [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1637663252]TM:PE[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402]Harmony[/url].
+[*]Enable [b]TMPE Per-Lane Signals[/b] in Content Manager.
 [*]Load your city and set up timed or manual traffic lights in TM:PE as usual.
 [*]Done — the road's built-in lights show the right per-direction colours automatically.
 [/list]
 
-[b]Good to know[/b]
+[b]Tips[/b]
 [list]
-[*]Uses your existing TM:PE timed and manual settings. There is no extra panel and no per-junction setup.
-[*]One signal head can only show one colour at a time, so it matches one direction's state. Roads with a separate head for each lane (such as RoadBuilder roads) benefit most; roads with a single shared head keep TM:PE's normal combined display.
-[*][b]Tip for split phases:[/b] give every lane its own directional arrow — avoid shared straight+left or straight+right lanes. A lane that serves two directions has to pick a single colour, so its signal head falls back to TM:PE's combined rule instead of showing per-direction colours.
-[*]Bus-only lanes and tram tracks are recognised too: a signal head next to a tram track follows the tram's own signal state instead of skipping to the nearest car lane (tram > bus > car when tied).
+[*][b]Give every lane its own directional arrow[/b]  — avoid shared straight+left or straight+right lanes. Otherwise, its signal head falls back to TM:PE's combined rule instead of showing per-direction colours.
+[*][b]Roads with a separate traffic light for each lane (such as RoadBuilder roads) benefit most[/b]; roads with a single shared head keep TM:PE's normal combined display.
+[/list]
+
+[b]Features[/b]
+[list]
+[*]Uses your existing TM:PE timed and manual settings. There is no extra panel and no per-junction setup. Also traffic light props and road assets are not included.
+[*]Bus-only lanes and tram tracks follow their own signal states. The signal always picks the nearest lane type (tram > bus > car when tied).
 [*]Traffic behaviour is not changed — only how the lights look. Without a running TM:PE signal, everything stays vanilla.
-[*]Traffic light props and road assets are not included.
 [/list]
 
 [b]Requirements[/b]
-Cities: Skylines 1 (Windows / Linux / macOS) · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1637663252]TM:PE[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402]CitiesHarmony[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=1637663252]TM:PE[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402]Harmony[/url]
 
 [b]Source code and full details:[/b] [url=https://github.com/lue-trim/tmpe-per-lane-signals]github.com/lue-trim/tmpe-per-lane-signals[/url]

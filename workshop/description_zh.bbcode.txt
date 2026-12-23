@@ -1,29 +1,32 @@
 [h1]TM:PE 分车道红绿灯同步[/h1]
-[b]让道路自带的红绿灯跟随 TM:PE 的分向灯态（左转 / 直行 / 右转）逐车道显示。[/b]
+[b]让道路自带的红绿灯自动跟随 TM:PE 的分向灯态（左转 / 直行 / 右转）逐车道显示。[/b]
 
 在 TM:PE 里设了「分开的箭头灯」后，是不是所有灯头都跟着一起变绿？装上这个小模组就好了：在每条车道都有独立灯头的道路上，每个灯头按自己方向的灯态亮灭——左转车道可以亮绿灯，同时直行和右转车道还是红灯。
 
-不用 Procedural Objects，不用 IMT 摆件，也不用输路口编号或手动绑定，直接用道路自带的红绿灯就能生效。
+前置 Mod 只需 TMPE + Harmony，无需额外订阅资产或复杂设置。
 
 [b]怎么用[/b]
 [list]
-[*]订阅 [b]TM:PE[/b] 和 [b]CitiesHarmony[/b]。
-[*]在「内容管理器 → 模组」里启用 [b]TMPE Per-Lane Signals[/b]（去掉冒号是为了避免 TM:PE 的重复模组检测把它当成第二个 TM:PE）。
+[*]订阅 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1637663252]TM:PE[/url] 和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402]Harmony[/url]。
+[*]在「内容管理器 → 模组」里启用 [b]TMPE Per-Lane Signals[/b]。
 [*]进城市，照常设置 TM:PE 的定时红绿灯或手动红绿灯。
-[*]完成——道路自带的灯会自动按方向亮起正确的颜色。
+[*]完成——每条车道旁边的灯会自动按方向亮起正确的颜色。
 [/list]
 
-[b]说明[/b]
+[b]提示[/b]
 [list]
-[*]直接沿用你现有的 TM:PE 定时/手动设置，没有额外面板，也不需要逐路口配置。
-[*]一个灯头只有一个颜色通道，一次只能显示一个方向的灯态。每条车道各有独立灯头的道路（如 RoadBuilder 道路）效果最好；只有一个共享灯头的道路会保持 TM:PE 原来的合并显示。
-[*][b]分向相位小建议：[/b]给每条车道单独设置导向箭头，避免“直行+左转”或“直行+右转”共用车道。一条车道同时服务两个方向时只能取一个灯态，对应灯头会回落到 TM:PE 的合并规则。
-[*]公交专用道和有轨电车轨道也会被识别：挨着电车轨道的灯头会显示电车自己的灯态，而不是跳过它去跟最近的小汽车道（距离相同时按 电车 > 公交 > 小汽车 取）。
-[*]只改灯的外观，不改变通行规则；没有在运行 TM:PE 红绿灯时保持原版表现。
-[*]不包含红绿灯摆件或道路资产。
+[*][b]使用分向相位时，最好给每条车道单独设置导向箭头。[/b]避免“直行+左转”或“直行+右转”共用车道，否则会回落到 TM:PE 的合并规则。
+[*][b]推荐使用自定义道路资产[/b]：每条车道各有独立灯头的道路（如 RoadBuilder 道路）效果最好；只有一个灯头 Prop 的道路会保持 TM:PE 原来的合并显示。
+[/list]
+
+[b]特点[/b]
+[list]
+[*][b]零配置、轻量化[/b]：直接沿用现有 TM:PE 定时/手动设置，只改灯的外观，不影响通行规则，没有额外面板，也不需要逐路口配置；不包含任何红绿灯摆件或道路资产。
+[*][b]公交专用道和有轨电车轨道有单独的灯态[/b]：具体按哪种车道亮灯取决于车道与红绿灯的距离，有重叠时按 电车 > 公交 > 汽车取。
+[*][b]兼容原版规则[/b]：没有在运行 TM:PE 红绿灯时保持原版表现。
 [/list]
 
 [b]前置需求[/b]
-《城市：天际线》CS1（Windows / Linux / macOS）· [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1637663252]TM:PE[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402]CitiesHarmony[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=1637663252]TM:PE[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402]Harmony[/url]
 
 [b]源码与完整说明：[/b] [url=https://github.com/lue-trim/tmpe-per-lane-signals]github.com/lue-trim/tmpe-per-lane-signals[/url]
