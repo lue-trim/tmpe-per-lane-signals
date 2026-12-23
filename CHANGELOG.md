@@ -8,6 +8,8 @@
   `TmpeBridge.ReadStates`, which made the mod disable its rendering hook for the session.
   Caches are now sized for 65536 IDs and all lookups are bounds-checked against both the cache and
   the live `NetManager` buffers.
+- Docs/Workshop: new cover (per-lane phase example: left & right green, straight & tram red) and a
+  tip recommending separate single-direction arrows per lane when using split phases.
 
 ## 1.0.2 — 2026-12-23
 

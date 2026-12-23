@@ -55,6 +55,9 @@ to the renderer — no game data is modified and TM:PE's traffic logic is untouc
   tram > bus > car. A signal head next to a tram track therefore shows the tram lane's own
   TM:PE light state. Swapping left/right arrow lanes still works because the nearest lane is
   resolved per junction end.
+- **Mixed-direction lanes**: a lane whose arrow serves two directions (e.g. straight+left) can
+  only resolve to one state, so its signal head falls back to TM:PE's combined rule. For split
+  (per-direction) phases, give each lane its own single arrow.
 - **Single shared head / plain roads**: if an approach has no directional lanes to map to, the
   mod falls back to TM:PE's own collapsed rule (identical to vanilla/TM:PE behaviour), so roads
   without per-lane heads stay visually unchanged.
