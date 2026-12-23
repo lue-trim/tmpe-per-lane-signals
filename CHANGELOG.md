@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 — 2026-12-23
+
+- Fix: signal heads near tram / bus-only lanes now follow those lanes instead of skipping them
+  for the nearest ordinary car lane. Lane matching covers car lanes, bus-only lanes and tram
+  tracks (priority on ties: tram > bus > car) and reads the TM:PE light for the matched lane's
+  vehicle type (`GetCustomLight(laneIndex)`), so a separate tram/bus signal from TM:PE is shown
+  correctly. Two-way (`Direction.Both`) lanes count as approaching both junction ends.
+
 ## 1.0.1 — 2026-12-23
 
 - Fix: rename the in-game mod name from `TM:PE Per-Lane Signals` to `TMPE Per-Lane Signals`.

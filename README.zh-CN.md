@@ -33,8 +33,9 @@ TM:PE 的定时/手动红绿灯内部虽然按 `LightLeft / LightMain / LightRig
 - **方向识别**：按车道最终箭头（`Left` / `Forward` / `Right`，含 TM:PE 自定义车道箭头）判断；
   组合箭头按 直行 → 左转 → 右转 取第一个非红状态。
 - **非行驶车道（Curb/人行道上的摆件）**：RoadBuilder 等资产也会把灯头挂在 Curb 车道。它们跟随
-  同朝端最近的可行驶车道；例如左侧人行道的信号灯会跟随同向最左侧车道的箭头。左右箭头车道互换位置
-  也能正确识别（按每个路口端就近找车道）。
+  同朝端最近的「有信号的」车道：普通车道、公交专用道、有轨电车轨道都算候选，距离相同时优先级为
+  有轨电车 > 公交 > 普通车道；所以挨着电车轨道的灯头会显示电车轨道自己的 TM:PE 灯态。左右箭头车道
+  互换位置也能正确识别（按每个路口端就近找车道）。
 - **单一共享灯头 / 普通道路**：如果这个路口端没有可对应的分向车道，则回落到 TM:PE 默认的压平
   规则（与原版/TM:PE 表现一致），所以没有分车道灯头的普通道路视觉不变。
 - **模式**：TMPE 定时红绿灯和手动红绿灯都生效；没有在跑 TMPE 模拟（或 `timedLightsEnabled`
@@ -72,9 +73,11 @@ TM:PE 的定时/手动红绿灯内部虽然按 `LightLeft / LightMain / LightRig
 - Harmony 前缀 `NetLane.RenderInstance(ushort segmentID, uint laneID, NetInfo.Lane laneInfo,
   ref Color startColor, ref Color endColor, bool invert)`。
 - 对带非 `Default` 颜色模式摆件的车道：判断该车道朝哪个路段端 → 找负责车道（本车道，或同朝端
-  最近可行驶车道）→ 读取 TM:PE 的 `CustomSegmentLight.LightLeft / LightMain / LightRight` 与
-  `CustomSegmentLights.PedestrianLightState` → 按 `RoadBaseAI.GetTrafficLightNodeState` 同款
-  算法算出颜色并覆写颜色槽。
+  最近的有信号车道，普通道/公交专用道/有轨电车轨道均计入，同距离按 电车 > 公交 > 普通）→ 按负责
+  车道的车道索引调用 TM:PE 的 `GetCustomLight(laneIndex)`（它会按该车道的车辆类型返回普通/公交/
+  电车对应的 `CustomSegmentLight`，无独立灯时回落主灯），读 `LightLeft / LightMain / LightRight`
+  与 `PedestrianLightState` → 按 `RoadBaseAI.GetTrafficLightNodeState` 同款算法算出颜色并覆写
+  颜色槽。`Both` 方向车道（如共用中间电车轨道）视为朝向路口两端。
 - 对 TM:PE 全部使用缓存反射，不编译期引用 `TrafficManager.dll`；找不到类型/成员时静默不生效，只写一
   行日志到 `Cities_Data/TMPEPerLaneSignals.log`。
 - 性能：灯态按路段端每 2 帧采样一次，是否在跑模拟按节点每 20 帧查一次；热路径只处理带颜色模式摆件的

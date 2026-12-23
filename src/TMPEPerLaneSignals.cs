@@ -29,8 +29,8 @@ using UnityEngine;
 
 [assembly: System.Reflection.AssemblyTitle("TM:PE Per-Lane Signals")]
 [assembly: System.Reflection.AssemblyDescription("Built-in road traffic lights follow TM:PE per-direction phases, lane by lane.")]
-[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.1")]
+[assembly: System.Reflection.AssemblyVersion("1.0.2.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.2")]
 [assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 lue-trim - MIT License")]
 
 
@@ -104,7 +104,9 @@ namespace TMPEPerLaneSignals
         {
             public Dictionary<NetInfo.Lane, int> Index;
             public bool[] HasLightProp;
-            public bool[] DrivableCar;
+            // 0 = 不参与信号同步（人行/路缘/自行车道等）
+            // 1 = 普通机动车道, 2 = 公交/无轨电车专用道, 3 = 有轨电车轨道
+            public byte[] LanePriority;
             public bool[] Backward;
         }
 
@@ -155,14 +157,14 @@ namespace TMPEPerLaneSignals
             int n = info.m_lanes.Length;
             c.Index = new Dictionary<NetInfo.Lane, int>(n);
             c.HasLightProp = new bool[n];
-            c.DrivableCar = new bool[n];
+            c.LanePriority = new byte[n];
             c.Backward = new bool[n];
             for (int i = 0; i < n; i++)
             {
                 NetInfo.Lane ln = info.m_lanes[i];
                 c.Index[ln] = i;
                 c.HasLightProp[i] = HasTrafficLightProp(ln);
-                c.DrivableCar[i] = IsDrivableCar(ln);
+                c.LanePriority[i] = SignalLanePriority(ln);
                 c.Backward[i] = IsLaneBackward(ln.m_finalDirection);
             }
             InfoCaches[info] = c;
@@ -180,11 +182,18 @@ namespace TMPEPerLaneSignals
             return false;
         }
 
-        static bool IsDrivableCar(NetInfo.Lane ln)
+        static byte SignalLanePriority(NetInfo.Lane ln)
         {
-            if ((ln.m_laneType & (NetInfo.LaneType.Vehicle | NetInfo.LaneType.TransportVehicle)) == 0) return false;
-            if ((ln.m_laneType & NetInfo.LaneType.Pedestrian) != 0) return false;
-            return (ln.m_vehicleType & VehicleInfo.VehicleType.Car) != 0;
+            if ((ln.m_laneType & (NetInfo.LaneType.Vehicle | NetInfo.LaneType.TransportVehicle | NetInfo.LaneType.PublicTransport)) == 0) return 0;
+            if ((ln.m_laneType & NetInfo.LaneType.Pedestrian) != 0) return 0;
+            VehicleInfo.VehicleType vt = ln.m_vehicleType;
+            // 有轨电车轨道（含 Tram 位的复合车道），最高优先级
+            if ((vt & VehicleInfo.VehicleType.Tram) != 0) return 3;
+            // 公交专用道（RoadBuilder/原版用 TransportVehicle 车道类型）与无轨电车
+            if ((ln.m_laneType & (NetInfo.LaneType.TransportVehicle | NetInfo.LaneType.PublicTransport)) != 0
+                || (vt & VehicleInfo.VehicleType.Trolleybus) != 0) return 2;
+            if ((vt & VehicleInfo.VehicleType.Car) != 0) return 1;
+            return 0;
         }
 
         static bool IsLaneBackward(NetInfo.Direction d)
@@ -244,7 +253,9 @@ namespace TMPEPerLaneSignals
 
             int mask = DirMask(info, resp, lf);
             byte left, main, right, ped;
-            if (!TmpeBridge.ReadStates(segmentID, node == seg.m_startNode, (byte)laneIdx, out left, out main, out right, out ped)) return;
+            // 用负责车道的索引去查 TMPE 灯态：TMPE 的 GetCustomLight(laneIndex) 会按该车道
+            // 的车辆类型（普通/公交/有轨电车…）返回对应的 CustomSegmentLight（无独立灯时回落到主灯）
+            if (!TmpeBridge.ReadStates(segmentID, node == seg.m_startNode, (byte)resp, out left, out main, out right, out ped)) return;
 
             RoadBaseAI.TrafficLightState st;
             if (mask == 0) st = PickCollapsed(left, main, right);
@@ -263,26 +274,30 @@ namespace TMPEPerLaneSignals
             return lid;
         }
 
-        // 该路段端上，哪条车道（可行驶汽车道）负责这盏灯：优先本车道，否则最近同向车道
+        // 该路段端上，哪条车道负责这盏灯：优先本车道，否则最近同向车道
+        // 候选车道包含普通车道 / 公交专用道 / 有轨电车轨道（距离优先，同距离按 电车>公交>普通 取高优先级）
         static int FindResponsibleLane(NetInfo info, LaneInfoCache cache, int laneIdx, ushort node, bool invert, NetSegment seg)
         {
-            if (cache.DrivableCar[laneIdx] && Approaches(info.m_lanes[laneIdx], seg, invert, node)) return laneIdx;
+            if (cache.LanePriority[laneIdx] > 0 && Approaches(info.m_lanes[laneIdx], seg, invert, node)) return laneIdx;
             int best = -1;
             int bestDist = int.MaxValue;
+            byte bestPrio = 0;
             int n = info.m_lanes.Length;
             for (int j = 0; j < n; j++)
             {
                 if (j == laneIdx) continue;
-                if (!cache.DrivableCar[j]) continue;
+                byte prio = cache.LanePriority[j];
+                if (prio == 0) continue;
                 if (!Approaches(info.m_lanes[j], seg, invert, node)) continue;
                 int d = Math.Abs(j - laneIdx);
-                if (d < bestDist) { bestDist = d; best = j; }
+                if (d < bestDist || (d == bestDist && prio > bestPrio)) { bestDist = d; best = j; bestPrio = prio; }
             }
             return best;
         }
 
         static bool Approaches(NetInfo.Lane ln, NetSegment seg, bool invert, ushort node)
         {
+            if (ln.m_finalDirection == NetInfo.Direction.Both) return true; // 双向车道（如中间共用的电车轨道）
             bool backward = IsLaneBackward(ln.m_finalDirection);
             ushort approach;
             if (backward) approach = invert ? seg.m_endNode : seg.m_startNode;
@@ -293,7 +308,7 @@ namespace TMPEPerLaneSignals
         static int DirMask(NetInfo info, int laneIdx, NetLane.Flags lf)
         {
             NetInfo.Lane ln = info.m_lanes[laneIdx];
-            if ((ln.m_laneType & (NetInfo.LaneType.Vehicle | NetInfo.LaneType.TransportVehicle)) == 0) return 0;
+            if ((ln.m_laneType & (NetInfo.LaneType.Vehicle | NetInfo.LaneType.TransportVehicle | NetInfo.LaneType.PublicTransport)) == 0) return 0;
             int m = 0;
             if ((lf & NetLane.Flags.Left) != 0) m |= 1;
             if ((lf & NetLane.Flags.Forward) != 0) m |= 2;

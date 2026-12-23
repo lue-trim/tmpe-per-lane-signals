@@ -50,10 +50,11 @@ to the renderer — no game data is modified and TM:PE's traffic logic is untouc
   (`Left` / `Forward` / `Right`, including TM:PE custom lane arrows).
   Combined arrows use main → left → right priority for the first non-red state.
 - **Non-drivable lanes (curb / sidewalk lanes)**: many assets (RoadBuilder included) also put
-  signal heads on curb lanes. These follow the nearest drivable lane that approaches the same
-  junction; for example a signal placed on the left sidewalk follows the leftmost same-direction
-  lane. Swapping left/right arrow lanes still works because the nearest lane is resolved per
-  junction end.
+  signal heads on curb lanes. These follow the nearest signal-bearing lane that approaches the
+  same junction — ordinary car lanes, bus-only lanes and tram tracks all count, and on a tie
+  tram > bus > car. A signal head next to a tram track therefore shows the tram lane's own
+  TM:PE light state. Swapping left/right arrow lanes still works because the nearest lane is
+  resolved per junction end.
 - **Single shared head / plain roads**: if an approach has no directional lanes to map to, the
   mod falls back to TM:PE's own collapsed rule (identical to vanilla/TM:PE behaviour), so roads
   without per-lane heads stay visually unchanged.
@@ -100,10 +101,12 @@ game itself (log: `Unknown prefab: <id>.<name>`).
 - Harmony prefix on `NetLane.RenderInstance(ushort segmentID, uint laneID, NetInfo.Lane laneInfo,
   ref Color startColor, ref Color endColor, bool invert)`.
 - For each lane with a non-`Default`-colour prop, it resolves which segment end that lane
-  approaches, finds the responsible lane (the lane itself, or the nearest drivable lane on the
-  same approach), reads TM:PE's `CustomSegmentLight.LightLeft / LightMain / LightRight` and
-  `CustomSegmentLights.PedestrianLightState`, then rebuilds the colour like
-  `RoadBaseAI.GetTrafficLightNodeState` does.
+  approaches, finds the responsible lane (the lane itself, or the nearest signal-bearing lane on
+  the same approach — car, bus-only or tram, with tram > bus > car as the tie-break), reads the
+  TM:PE light for that lane's vehicle type (`CustomSegmentLight.LightLeft / LightMain /
+  LightRight` and `CustomSegmentLights.PedestrianLightState`, via `GetCustomLight(laneIndex)`),
+  then rebuilds the colour like `RoadBaseAI.GetTrafficLightNodeState` does. Two-way lanes
+  (e.g. a shared centre tram track) count as approaching both ends.
 - TM:PE is accessed purely through cached reflection (no compile-time reference to
   `TrafficManager.dll`). If TM:PE classes are not found or a member is missing, the mod stays
   passive and vanilla visuals are left untouched; it logs one line to

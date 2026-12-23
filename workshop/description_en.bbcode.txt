@@ -17,6 +17,7 @@ No Procedural Objects, no IMT, no manual binding — it simply uses the traffic 
 [list]
 [*]Uses your existing TM:PE timed and manual settings. There is no extra panel and no per-junction setup.
 [*]One signal head can only show one colour at a time, so it matches one direction's state. Roads with a separate head for each lane (such as RoadBuilder roads) benefit most; roads with a single shared head keep TM:PE's normal combined display.
+[*]Bus-only lanes and tram tracks are recognised too: a signal head next to a tram track follows the tram's own signal state instead of skipping to the nearest car lane (tram > bus > car when tied).
 [*]Traffic behaviour is not changed — only how the lights look. Without a running TM:PE signal, everything stays vanilla.
 [*]Traffic light props and road assets are not included.
 [/list]
