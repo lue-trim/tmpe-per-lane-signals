@@ -5,3 +5,5 @@ out/
 .vs/
 obj/
 bin/
+
+*.swp

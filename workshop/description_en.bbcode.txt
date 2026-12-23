@@ -1,27 +1,27 @@
-[size=5][b]TM:PE Per-Lane Signals[/b][/size]
-[i]Built-in road traffic lights follow TM:PE's per-direction phases — lane by lane. No PO, no IMT, no binding.[/i]
+[h1]TM:PE Per-Lane Signals[/h1]
+[b]Your road's own traffic lights now follow TM:PE's per-direction phases — left, straight and right — lane by lane.[/b]
 
-[hr][/hr]
-[b]The problem[/b]
-Vanilla CS1 stores only [b]one[/b] visual traffic-light state per road segment end. When TM:PE timed/manual lights use split arrow phases, all three directions are collapsed into that single state ("any green → green, all red → red"), so every signal head on the road turns green together. The traffic logic is fine — only the visuals collapse.
+Tired of every signal head turning green together when you set up split arrow phases in TM:PE? This small add-on fixes the visuals: on roads that have a signal head for each lane, every head follows its own direction, so the left-turn lane can be green while the straight and right lanes are still red.
 
-[b]What this does[/b]
-Instead of collapsing, the mod colours each [b]lane-mounted signal prop that is already part of the road asset[/b] with its own TM:PE direction state (Left / Straight / Right), using the vanilla colour algorithm (yellow transitions and pedestrian channel included). Left-turn lanes show their own phase, straight and right lanes show theirs, pedestrian-lane props follow the pedestrian state.
+No Procedural Objects, no IMT, no manual binding — it simply uses the traffic lights that are already part of your road.
 
-[b]Zero setup[/b]
-• Uses the road asset's own signal heads — no Procedural Objects, no IMT placement/binding, no node IDs, no per-phase colour tables.
-• Works automatically with TM:PE timed and manual traffic lights; does nothing when no TM:PE simulation runs.
-• Per-lane direction comes from the lane's final arrows (including TM:PE custom arrows). Curb/sidewalk signal props follow the nearest drivable lane on the same approach; swapping left/right lanes still works.
-• Works with any road asset whose lights are ordinary lane props, not only RoadBuilder. Roads without per-lane heads fall back to TM:PE's normal merged behaviour.
+[b]How to use[/b]
+[list]
+[*]Subscribe to [b]TM:PE[/b] and [b]CitiesHarmony[/b].
+[*]Enable [b]TM:PE Per-Lane Signals[/b] in Content Manager.
+[*]Load your city and set up timed or manual traffic lights in TM:PE as usual.
+[*]Done — the road's built-in lights show the right per-direction colours automatically.
+[/list]
 
-[b]Known limitation[/b]
-One prop has only one colour, so a single shared head cannot show three different arrow colours at once. Per-direction colours require separate heads per lane (RoadBuilder and most modern road assets provide them).
+[b]Good to know[/b]
+[list]
+[*]Uses your existing TM:PE timed and manual settings. There is no extra panel and no per-junction setup.
+[*]One signal head can only show one colour at a time, so it matches one direction's state. Roads with a separate head for each lane (such as RoadBuilder roads) benefit most; roads with a single shared head keep TM:PE's normal combined display.
+[*]Traffic behaviour is not changed — only how the lights look. Without a running TM:PE signal, everything stays vanilla.
+[*]Traffic light props and road assets are not included.
+[/list]
 
 [b]Requirements[/b]
-• Cities: Skylines 1 (Steam)
-• TM:PE 11.x (tested with 11.9.4.1 STABLE)
-• CitiesHarmony 2.0.x
-No road asset, prop pack or intersection mod is required; traffic light props are not included.
+Cities: Skylines 1 (Windows / Linux / macOS) · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1637663252]TM:PE[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402]CitiesHarmony[/url]
 
-[b]Source / license[/b]
-Open source (MIT): https://github.com/lue-trim/tmpe-per-lane-signals
+[b]Source code and full details:[/b] [url=https://github.com/lue-trim/tmpe-per-lane-signals]github.com/lue-trim/tmpe-per-lane-signals[/url]
