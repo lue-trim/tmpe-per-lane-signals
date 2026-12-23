@@ -8,7 +8,7 @@
 [b]怎么用[/b]
 [list]
 [*]订阅 [b]TM:PE[/b] 和 [b]CitiesHarmony[/b]。
-[*]在「内容管理器 → 模组」里启用 [b]TM:PE Per-Lane Signals[/b]。
+[*]在「内容管理器 → 模组」里启用 [b]TMPE Per-Lane Signals[/b]（去掉冒号是为了避免 TM:PE 的重复模组检测把它当成第二个 TM:PE）。
 [*]进城市，照常设置 TM:PE 的定时红绿灯或手动红绿灯。
 [*]完成——道路自带的灯会自动按方向亮起正确的颜色。
 [/list]

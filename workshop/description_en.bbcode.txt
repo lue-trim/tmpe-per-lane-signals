@@ -8,7 +8,7 @@ No Procedural Objects, no IMT, no manual binding — it simply uses the traffic 
 [b]How to use[/b]
 [list]
 [*]Subscribe to [b]TM:PE[/b] and [b]CitiesHarmony[/b].
-[*]Enable [b]TM:PE Per-Lane Signals[/b] in Content Manager.
+[*]Enable [b]TMPE Per-Lane Signals[/b] in Content Manager (shown without the colon so TM:PE's duplicate-mod checker doesn't mistake it for a second TM:PE install).
 [*]Load your city and set up timed or manual traffic lights in TM:PE as usual.
 [*]Done — the road's built-in lights show the right per-direction colours automatically.
 [/list]

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — 2026-12-23
+
+- Fix: rename the in-game mod name from `TM:PE Per-Lane Signals` to `TMPE Per-Lane Signals`.
+  TM:PE's compatibility checker treats any mod whose `Name` contains the literal `TM:PE` as a
+  duplicate TM:PE install and shows an "incompatible mod detected" dialog at the main menu.
+- No behaviour change; rendering logic is identical to 1.0.0.
+
 ## 1.0.0 — 2026-12-23
 
 - First public release.

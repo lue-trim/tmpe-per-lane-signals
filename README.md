@@ -85,8 +85,10 @@ Clus *Traffic Lights* pack often used with RoadBuilder) are **not** included.
 ## Installation
 
 1. Subscribe on Steam Workshop (or download the release DLL).
-2. Enable **TM:PE Per-Lane Signals** in Content Manager → Mods (local mods must be enabled
-   manually; with Skyve, enable it in your playset).
+2. Enable **TMPE Per-Lane Signals** in Content Manager → Mods (local mods must be enabled
+   manually; with Skyve, enable it in your playset). The in-game name deliberately says
+   `TMPE` without a colon: TM:PE's compatibility checker flags any mod whose name contains
+   the literal `TM:PE` as a duplicate TM:PE install.
 3. Load your city. No further setup.
 
 If you manage workshop content with Skyve playsets, make sure the prop packs used by your roads

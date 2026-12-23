@@ -29,8 +29,8 @@ using UnityEngine;
 
 [assembly: System.Reflection.AssemblyTitle("TM:PE Per-Lane Signals")]
 [assembly: System.Reflection.AssemblyDescription("Built-in road traffic lights follow TM:PE per-direction phases, lane by lane.")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.1")]
 [assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 lue-trim - MIT License")]
 
 
@@ -38,7 +38,10 @@ namespace TMPEPerLaneSignals
 {
     public class ModInfo : IUserMod
     {
-        public string Name { get { return "TM:PE Per-Lane Signals"; } }
+        // NOTE: must NOT contain the literal "TM:PE" (with colon) or "Traffic Manager":
+        // TM:PE's ModsCompatibilityChecker treats any mod whose Name contains "TM:PE" as a
+        // duplicate TM:PE install and pops its "incompatible mods" dialog at the main menu.
+        public string Name { get { return "TMPE Per-Lane Signals"; } }
         public string Description { get { return "Built-in road traffic lights follow TM:PE per-direction phases (left / straight / right), lane by lane. No PO or IMT setup needed."; } }
 
         public void OnEnabled() { SignalSync.EnsurePatched(); }

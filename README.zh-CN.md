@@ -59,8 +59,9 @@ TM:PE 的定时/手动红绿灯内部虽然按 `LightLeft / LightMain / LightRig
 ## 安装
 
 1. 创意工坊订阅（或下载 release 里的 DLL 放到本地 mod 目录）。
-2. 在 内容管理器 → 模组 中启用 **TM:PE Per-Lane Signals**（本地 mod 需手动启用；用 Skyve 的话在
-   playset 里启用）。
+2. 在 内容管理器 → 模组 中启用 **TMPE Per-Lane Signals**（本地 mod 需手动启用；用 Skyve 的话在
+   playset 里启用）。游戏内显示名特意写成不带冒号的 `TMPE`：TM:PE 的兼容性检查会把任何名字含
+   `TM:PE`（带冒号）的模组误判成"重复安装的 TM:PE"。
 3. 进城市即可，无需额外设置。
 
 用 Skyve playset 管理内容的注意：确保道路资产用到的摆件包（例如 Clus Traffic Lights 2032407437）
